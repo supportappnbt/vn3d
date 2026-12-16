@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hỗ trợ VN3D</title>
+<style>:root{color-scheme:light dark}body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:40px 20px}h1{font-size:30px;line-height:1.2}h2{font-size:19px;margin:28px 0 4px}p{margin:0 0 8px}small{opacity:.7}code{overflow-wrap:anywhere}button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}</style></head><body>
+<h1>Hỗ trợ VN3D</h1>
+<h2>Bắt đầu vẽ khối đầu tiên</h2>
+<p>Vẽ một hình kín, đặt bút hoặc ngón tay vào trong rồi kéo lên để thành khối.</p>
+<h2>Vẽ lên mặt khối</h2>
+<p>Chạm vào mặt phẳng của khối, chọn công cụ vẽ rồi vẽ. Bấm Xong, sau đó kéo vùng vừa vẽ ra để đắp thêm hoặc đẩy vào để khoét.</p>
+<h2>Ngón tay không vẽ được nữa</h2>
+<p>Khi app nhận ra Apple Pencil, ngón tay chuyển sang xoay mô hình. Vào Cài đặt, mục Ngón tay khi cầm bút vẽ để đổi.</p>
+<h2>Không thấy mô hình trên máy khác</h2>
+<p>Hai máy cần dùng cùng Apple ID, bật iCloud Drive và bật đồng bộ trong nút … của thư viện mô hình.</p>
+<h2>Lấy lại mô hình đã xoá</h2>
+<p>Thư viện mô hình, nút …, chọn Đã xoá gần đây. Mô hình được giữ 30 ngày.</p>
+<h2>Đã mua Pro nhưng app chưa mở</h2>
+<p>Bấm Pro, chọn Khôi phục mua hàng bằng đúng Apple ID đã mua.</p>
+<h2>Huỷ gói Pro</h2>
+<p>Mở Cài đặt của thiết bị, chạm tên bạn, chọn Đăng ký, chọn VN3D. Hết hạn Pro bạn vẫn mở và sửa được mọi mô hình cũ.</p>
+<h2>Mã nguồn mở</h2>
+<p>VN3D dùng Open CASCADE Technology 8.0.2 theo giấy phép GNU LGPL 2.1 kèm ngoại lệ. <button id="tai" hidden>Tải mã nguồn và kịch bản dựng lõi</button> <span id="tt">Khoảng 45 MB.</span> Nguyên văn giấy phép nằm trong gói tải và trong app, mục Cài đặt, Giấy phép mã nguồn mở.</p>
+<p><small>Nếu nút trên không chạy, tải từng phần: <a href="VN3D-ma-nguon-loi-1.0.zip.p0" download>phần 1</a>, <a href="VN3D-ma-nguon-loi-1.0.zip.p1" download>phần 2</a>, <a href="VN3D-ma-nguon-loi-1.0.zip.p2" download>phần 3</a>, <a href="VN3D-ma-nguon-loi-1.0.zip.p3" download>phần 4</a>, <a href="VN3D-ma-nguon-loi-1.0.zip.p4" download>phần 5</a>. Đặt các phần vào một thư mục rồi ghép bằng lệnh <code>cat VN3D-ma-nguon-loi-1.0.zip.p* &gt; VN3D-ma-nguon-loi-1.0.zip</code>. SHA-256 của file đã ghép: <code>d0e1b99876712217c9fc0a350e0b0701600318bac764a0b06b350bd162d1b206</code></small></p>
+<p><small>Tên Bambu Lab chỉ dùng để chỉ khả năng tương thích. VN3D không liên kết với Bambu Lab và không được hãng này bảo trợ.</small></p>
+<h2>Liên hệ</h2><p><a href="mailto:tenbai.app@gmail.com?subject=H%E1%BB%97%20tr%E1%BB%A3%20VN3D">tenbai.app@gmail.com</a></p>
+<script>
+const nut=document.getElementById("tai"),tt=document.getElementById("tt"),ten="VN3D-ma-nguon-loi-1.0.zip",so=5;
+nut.hidden=false;
+nut.onclick=async()=>{nut.disabled=true;try{const phan=[];for(let i=0;i<so;i++){tt.textContent="Đang tải phần "+(i+1)+" trên "+so+"…";const r=await fetch(ten+".p"+i);if(!r.ok)throw 0;phan.push(await r.blob())}
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(phan,{type:"application/zip"}));a.download=ten;document.body.append(a);a.click();a.remove();tt.textContent="Đã tải xong."}catch{tt.textContent="Chưa tải được. Kiểm tra mạng rồi bấm lại, hoặc tải từng phần bên dưới."}nut.disabled=false};
+</script></body></html>
